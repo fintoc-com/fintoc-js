@@ -120,8 +120,24 @@ export interface FintocWidget {
 }
 
 /**
+ * The options used by {@link Fintoc.handleNextAction}.
+ */
+export interface HandleNextActionOptions {
+  publicKey: string;
+  widgetToken: string;
+}
+
+/**
+ * The result of {@link Fintoc.handleNextAction}.
+ */
+export type HandleNextActionResult =
+  | { status: 'succeeded' }
+  | { status: 'error'; error: { code: string; message: string } };
+
+/**
  * The object containing the {@link Fintoc.create} method, used
- * to create an instance of the Fintoc widget or to mount the card fields.
+ * to create an instance of the Fintoc widget or to mount the card fields,
+ * and the {@link Fintoc.handleNextAction} method.
  */
 export interface Fintoc {
   /**
@@ -143,4 +159,16 @@ export interface Fintoc {
    * @returns The card fields.
    */
   create(options: CardFieldsOptions): CardFields;
+  /**
+   * This method completes the next action of a Payment Intent,
+   * such as the 3DS authentication of the card, on your page.
+   *
+   * @param options - The public key and the `widget_token` of the Payment Intent.
+   *
+   * @returns A promise that resolves when the next action finishes. It never
+   *   rejects: a failure resolves with `status: 'error'`. A `succeeded` status
+   *   doesn't confirm the payment: wait for the `payment_intent.succeeded`
+   *   webhook before fulfilling the order.
+   */
+  handleNextAction: (options: HandleNextActionOptions) => Promise<HandleNextActionResult>;
 }
