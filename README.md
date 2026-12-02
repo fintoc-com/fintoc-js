@@ -66,7 +66,7 @@ For `Fintoc.js` not to break when using server side rendering, if the `window` o
 
 ## TypeScript support
 
-This package includes TypeScript declarations for the Fintoc widget.
+This package includes TypeScript declarations for the Fintoc widget, the card fields and `handleNextAction`.
 
 ## Developing
 
