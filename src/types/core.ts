@@ -51,6 +51,7 @@ export interface CardFieldSubmitRequest {
   };
   installments?: number;
   savePaymentMethod?: boolean;
+  setAsDefault?: boolean;
 }
 
 /**
